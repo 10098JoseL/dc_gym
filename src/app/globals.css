@@ -256,9 +256,22 @@ h2 em { color: var(--md-primary); font-style: normal; }
   .hero-stats b .svg-icon { width: 25px; height: 25px; }
   .hero-stats span { max-width: 13ch; font-size: clamp(6px, 1.8vw, 8px); line-height: 1.45; }
   .hero-scroll { display: none; }
-  .intro { grid-template-columns: 1fr; gap: 44px; }
-  .intro-visual { min-height: min(500px, 105vw); }
-  .intro-copy h2, .section-heading h2 { font-size: clamp(38px, 9vw, 58px); }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+  .intro-visual { width: 100%; min-height: clamp(310px, 92vw, 430px); }
+  .intro-photo { inset: 0 28px 18px 0; border-radius: 24px; }
+  .intro-badge { right: 0; bottom: 0; width: clamp(142px, 41vw, 164px); min-height: 126px; gap: 5px; padding: 15px; border-radius: 18px; }
+  .intro-badge span { font-size: 27px; }
+  .intro-badge b { font-size: 9px; }
+  .image-caption { bottom: 29px; left: 13px; max-width: calc(100% - 180px); font-size: 7px; letter-spacing: .1em; line-height: 1.4; }
+  .intro-copy { min-width: 0; }
+  .intro-copy .eyebrow { margin-bottom: 16px; font-size: 9px; letter-spacing: .13em; }
+  .intro-copy h2 { max-width: 17ch; margin-bottom: 18px; font-size: clamp(33px, 8.3vw, 46px); line-height: 1.08; text-wrap: balance; }
+  .intro-copy > p:not(.eyebrow) { max-width: 48ch; margin-bottom: 14px; font-size: 14px; line-height: 1.7; }
+  .intro-copy .text-cta { align-items: flex-start; gap: 8px; margin: 8px 0 24px; font-size: 12px; line-height: 1.45; }
+  .intro-copy .text-cta .svg-icon { margin-top: 1px; }
+  .intro-copy .feature-list { gap: 0; padding-top: 12px; }
+  .intro-copy .feature-list div { min-height: 40px; padding: 7px 0; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 12px; }
+  .section-heading h2 { font-size: clamp(38px, 9vw, 58px); }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 17px; margin-bottom: 30px; }
   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .service-card { min-height: 218px; padding: clamp(15px, 4vw, 20px); }
@@ -286,6 +299,10 @@ h2 em { color: var(--md-primary); font-style: normal; }
   .hero h1 { max-width: 12ch; font-size: clamp(32px, 9.5vw, 40px); }
   .hero-actions { align-items: stretch; flex-direction: column; width: min(100%, 300px); }
   .hero-actions .button { justify-content: space-between; }
+  .intro-visual { min-height: clamp(300px, 88vw, 370px); }
+  .intro-badge { width: 142px; min-height: 118px; padding: 13px; }
+  .image-caption { max-width: calc(100% - 155px); font-size: 6px; }
+  .intro-copy h2 { font-size: clamp(31px, 8.5vw, 36px); }
   .feature-list { grid-template-columns: 1fr; }
   .service-grid { grid-template-columns: 1fr; }
   .service-card { min-height: 190px; padding: 20px; }
