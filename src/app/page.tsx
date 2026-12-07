@@ -12,9 +12,7 @@ const services = [
   ["01", "Musculación y fuerza", "Entrena con intención y progresa a tu propio ritmo.", "dumbbell"],
   ["02", "Entrenamiento funcional", "Fuerza, movilidad y energía para tu día a día.", "spark"],
   ["03", "Cardio", "Activa tu cuerpo y construye resistencia sesión a sesión.", "pulse"],
-  ["04", "Entrenamiento personal", "Acompañamiento cercano para trabajar tus objetivos.", "person"],
-  ["05", "Clases grupales", "Comparte el esfuerzo y encuentra motivación en equipo.", "group"],
-  ["06", "Acondicionamiento físico", "Mejora tu capacidad física con un trabajo integral.", "activity"],
+  ["04", "Acondicionamiento físico", "Mejora tu capacidad física a tu ritmo y según tus objetivos.", "activity"],
 ];
 const plans = [
   { name: "Pase diario", tag: "ACCESO POR UN DÍA", price: "S/ 7", period: "por día", description: "Entrena un día en DC Gym." },
@@ -35,7 +33,7 @@ const testimonials = [
   { photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=180&h=180&q=80", quote: "Volví a disfrutar el ejercicio y estoy creando un hábito que sí puedo mantener." },
 ];
 
-type IconName = "arrow-up-right" | "arrow-down" | "arrow-up" | "infinity" | "dumbbell" | "spark" | "pulse" | "person" | "group" | "activity" | "check" | "pin" | "clock" | "mail" | "phone" | "star" | "instagram" | "facebook";
+type IconName = "arrow-up-right" | "arrow-down" | "arrow-up" | "infinity" | "dumbbell" | "spark" | "pulse" | "activity" | "check" | "pin" | "clock" | "mail" | "phone" | "star" | "instagram" | "facebook";
 type RevealStyle = CSSProperties & { "--reveal-delay"?: string };
 
 function SvgIcon({ name }: { name: IconName }) {
@@ -47,8 +45,6 @@ function SvgIcon({ name }: { name: IconName }) {
     {name === "dumbbell" && <><path d="M6.5 6.5v11M3 9v6m18-6v6m-3.5-8.5v11M6.5 12h11" /></>}
     {name === "spark" && <path d="m12 3 1.9 5.7L20 11l-6.1 2.3L12 19l-1.9-5.7L4 11l6.1-2.3L12 3Z" />}
     {name === "pulse" && <><path d="M3 12h4l3-7 4 14 3-7h4" /></>}
-    {name === "person" && <><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-1a7 7 0 0 1 14 0v1" /></>}
-    {name === "group" && <><path d="M16 21v-1a5 5 0 0 0-10 0v1" /><circle cx="11" cy="8" r="3" /><path d="M19 21v-1a5 5 0 0 0-3.5-4.8M16 5.2a3 3 0 0 1 0 5.6" /></>}
     {name === "activity" && <><path d="M4 19V5m0 14h16" /><path d="m7 15 4-5 3 3 5-7" /></>}
     {name === "check" && <path d="m5 12 4 4L19 6" />}
     {name === "pin" && <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>}
@@ -131,7 +127,7 @@ export default function Home() {
 
         <section className="intro section-wrap" id="nosotros" data-reveal>
           <div className="intro-visual"><div className="intro-photo" /><div className="intro-badge"><span>DC</span><b>FUERZA<br />CON PROPÓSITO</b></div><span className="image-caption">ANDAHUAYLAS · APURÍMAC</span></div>
-          <div className="intro-copy"><p className="eyebrow"><span className="eyebrow-line" /> CONOCE DC GYM</p><h2>Más que un gimnasio,<br /><em>una comunidad.</em></h2><p>Creemos que cada persona tiene su propio punto de partida. Aquí encontrarás el espacio, el equipo y la energía para dar el siguiente paso a tu manera.</p><p>Entrenar en la altura pide constancia. Te acompañamos para que cada sesión cuente, desde tu primera visita hasta cada nuevo objetivo.</p><a className="text-cta" href="#servicios">Descubre lo que puedes lograr <SvgIcon name="arrow-up-right" /></a>
+          <div className="intro-copy"><p className="eyebrow"><span className="eyebrow-line" /> CONOCE DC GYM</p><h2>Más que un gimnasio,<br /><em>un espacio para crecer.</em></h2><p>Cada persona tiene su propio punto de partida. Aquí encontrarás espacio, equipamiento y energía para entrenar a tu manera.</p><p>Entrenar en la altura pide constancia. Avanza a tu ritmo, elige cómo entrenar y haz que cada sesión cuente.</p><a className="text-cta" href="#servicios">Descubre lo que puedes lograr <SvgIcon name="arrow-up-right" /></a>
             <div className="feature-list"><div><span>01</span><b>Instalaciones para entrenar</b></div><div><span>02</span><b>Equipamiento profesional</b></div><div><span>03</span><b>Un ambiente que motiva</b></div></div>
           </div>
         </section>
@@ -155,7 +151,7 @@ export default function Home() {
         <section className="testimonials section-wrap" id="comunidad" data-reveal><p className="eyebrow"><span className="eyebrow-line" /> VOCES DE LA COMUNIDAD</p><h2>Tu historia también<br /><em>empieza aquí.</em></h2><div className="testimonial-marquee" aria-label="Opiniones de la comunidad"><div className="testimonial-track">{[...testimonials, ...testimonials].map((testimonial, index) => <article className="testimonial-card" key={`${testimonial.photo}-${index}`} aria-hidden={index >= testimonials.length}><Image className="testimonial-photo" src={testimonial.photo} width={76} height={76} alt="Foto de una persona de la comunidad" unoptimized /><blockquote>“{testimonial.quote}”</blockquote></article>)}</div></div></section>
 
         <section className="contact section-wrap" id="contacto" data-reveal><div className="contact-copy"><p className="eyebrow"><span className="eyebrow-line" /> DA EL PRIMER PASO</p><h2>¿Listo para<br /><em>empezar?</em></h2><p>Ven a conocernos o escríbenos para consultar planes y disponibilidad.</p><div className="contact-details"><div><span className="detail-icon"><SvgIcon name="pin" /></span><p><b>Visítanos</b><span>{address}</span></p></div><div><span className="detail-icon"><SvgIcon name="clock" /></span><p><b>Horarios</b><span>Lunes a sábado: 6:00 a. m. a 1:00 p. m. y 3:00 p. m. a 10:00 p. m.</span></p></div><div><span className="detail-icon"><SvgIcon name="phone" /></span><p><b>WhatsApp</b><a href={whatsappUrl("Hola, DC Gym. Quisiera consultar sus planes y horarios.")} target="_blank" rel="noreferrer">983 659 001</a></p></div></div><div className="map-frame"><iframe title="Mapa de DC Gym en Andahuaylas" src={`https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div>
-          <form className="contact-form" onSubmit={submitContact}><div><span className="form-kicker">HABLEMOS</span><h3>Cuéntanos qué buscas.</h3><p>Completa el formulario para preparar tu consulta.</p></div><label>Tu nombre<input name="name" autoComplete="name" placeholder="Nombre y apellido" required /></label><label>Correo electrónico<input name="email" type="email" autoComplete="email" placeholder="tu@correo.com" required /></label><label>¿En qué podemos ayudarte?<select name="interest" defaultValue=""><option value="" disabled>Selecciona una opción</option><option>Consultar planes</option><option>Conocer el gimnasio</option><option>Entrenamiento personal</option><option>Otra consulta</option></select></label><label>Mensaje<textarea name="message" rows={3} placeholder="Cuéntanos un poco más (opcional)" /></label><button className="button button-primary" type="submit">Enviar consulta <span className="button-icon"><SvgIcon name="arrow-up-right" /></span></button>{formSent && <p className="form-feedback" role="status">Formulario completado. Para recibir mensajes, configura el destino de envío del gimnasio.</p>}<small>El formulario aún no envía datos. Conecta un correo o servicio de recepción antes de publicarlo.</small></form>
+          <form className="contact-form" onSubmit={submitContact}><div><span className="form-kicker">HABLEMOS</span><h3>Cuéntanos qué buscas.</h3><p>Completa el formulario para preparar tu consulta.</p></div><label>Tu nombre<input name="name" autoComplete="name" placeholder="Nombre y apellido" required /></label><label>Correo electrónico<input name="email" type="email" autoComplete="email" placeholder="tu@correo.com" required /></label><label>¿En qué podemos ayudarte?<select name="interest" defaultValue=""><option value="" disabled>Selecciona una opción</option><option>Consultar planes</option><option>Conocer el gimnasio</option><option>Otra consulta</option></select></label><label>Mensaje<textarea name="message" rows={3} placeholder="Cuéntanos un poco más (opcional)" /></label><button className="button button-primary" type="submit">Enviar consulta <span className="button-icon"><SvgIcon name="arrow-up-right" /></span></button>{formSent && <p className="form-feedback" role="status">Formulario completado. Para recibir mensajes, configura el destino de envío del gimnasio.</p>}<small>El formulario aún no envía datos. Conecta un correo o servicio de recepción antes de publicarlo.</small></form>
         </section>
       </main>
 
