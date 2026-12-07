@@ -20,10 +20,11 @@ const plans = [
   { name: "Diario mensual", tag: "ACCESO DIARIO", price: "S/ 60", period: "al mes", description: "Entrena cada día durante un mes.", featured: true },
 ];
 const gallery = [
-  { name: "Entrena con propósito", image: "photo-strength" },
-  { name: "Espacio para crecer", image: "photo-gym" },
-  { name: "Energía en movimiento", image: "photo-class" },
-  { name: "Tu siguiente repetición", image: "photo-training" },
+  { name: "Zona de fuerza", image: "photo-strength" },
+  { name: "Área funcional", image: "photo-gym" },
+  { name: "Equipamiento para progresar", image: "photo-class" },
+  { name: "Tu espacio para entrenar", image: "photo-training" },
+  { name: "Activa tu energía", image: "photo-cardio" },
 ];
 const testimonials = [
   { photo: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=180&h=180&q=80", quote: "Llegué sin saber por dónde empezar y ahora entrenar ya es parte de mi semana." },
