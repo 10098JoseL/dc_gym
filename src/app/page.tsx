@@ -5,8 +5,12 @@ import type { CSSProperties, FormEvent } from "react";
 import Image from "next/image";
 
 const address = "Jr. Guillermo Caceres Tresierra 178, Andahuaylas 03701";
-const whatsappNumber = "51983659001";
-const whatsappUrl = (message = "Hola, DC Gym. Quisiera información sobre sus servicios, planes y horarios.") =>
+const whatsappNumber = "51996341479";
+const whatsappUrl = (
+  message = `¡Hola, DC Gym! 💪
+Quisiera información sobre sus servicios, planes y horarios.
+¡Gracias! 🙌`,
+) =>
   `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 const services = [
   ["01", "Musculación y fuerza", "Entrena con intención y progresa a tu propio ritmo.", "dumbbell"],
@@ -126,6 +130,18 @@ export default function Home() {
           <a className="hero-scroll" href="#nosotros" aria-label="Desliza para descubrir">DESLIZA <SvgIcon name="arrow-down" /></a>
         </section>
 
+        <div className="brand-ticker" aria-hidden="true">
+          <div className="brand-ticker-track">
+            {[0, 1].map((group) => (
+              <div className="brand-ticker-group" key={group}>
+                {["FUERZA", "CONSTANCIA", "COMUNIDAD", "ANDAHUAYLAS"].map((word) => (
+                  <span key={word}>{word}<SvgIcon name="spark" /></span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         <section className="intro section-wrap" id="nosotros" data-reveal>
           <div className="intro-visual"><div className="intro-photo" /><div className="intro-badge"><span>DC</span><b>FUERZA<br />CON PROPÓSITO</b></div><span className="image-caption">ANDAHUAYLAS · APURÍMAC</span></div>
           <div className="intro-copy"><p className="eyebrow"><span className="eyebrow-line" /> CONOCE DC GYM</p><h2>Más que un gimnasio,<br /><em>un espacio para crecer.</em></h2><p>Cada persona tiene su propio punto de partida. Aquí encontrarás espacio, equipamiento y energía para entrenar a tu manera.</p><p>Entrenar en la altura pide constancia. Avanza a tu ritmo, elige cómo entrenar y haz que cada sesión cuente.</p><a className="text-cta" href="#servicios">Descubre lo que puedes lograr <SvgIcon name="arrow-up-right" /></a>
@@ -142,7 +158,9 @@ export default function Home() {
 
         <section className="plans section-wrap" id="planes" data-reveal>
           <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line" /> TU SIGUIENTE PASO</p><h2>Elige cómo quieres<br /><em>sentirte más fuerte.</em></h2></div><p>Encuentra el plan que encaje contigo.<br />Consulta disponibilidad y tarifas en el club.</p></div>
-          <div className="plan-grid">{plans.map((plan, index) => <article className={`plan-card${plan.featured ? " plan-featured" : ""}`} data-reveal key={plan.name} style={{ "--reveal-delay": `${index * 100}ms` } as RevealStyle}><div className="plan-kicker"><span>{plan.tag}</span></div><h3>{plan.name}</h3><p className="plan-description">{plan.description}</p><div className="plan-price"><b>{plan.price}</b><span>{plan.period}</span></div><div className="plan-divider" /><ul><li><span><SvgIcon name="check" /></span>Acceso al gimnasio</li></ul><a className={`button ${plan.featured ? "button-primary" : "button-outline"}`} href={whatsappUrl(`Hola, DC Gym. Quisiera información sobre el plan ${plan.name}: ${plan.price} ${plan.period}.`)} target="_blank" rel="noreferrer">Consultar este plan <span className="button-icon"><SvgIcon name="arrow-up-right" /></span></a></article>)}</div>
+          <div className="plan-grid">{plans.map((plan, index) => <article className={`plan-card${plan.featured ? " plan-featured" : ""}`} data-reveal key={plan.name} style={{ "--reveal-delay": `${index * 100}ms` } as RevealStyle}><div className="plan-kicker"><span>{plan.tag}</span></div><h3>{plan.name}</h3><p className="plan-description">{plan.description}</p><div className="plan-price"><b>{plan.price}</b><span>{plan.period}</span></div><div className="plan-divider" /><ul><li><span><SvgIcon name="check" /></span>Acceso al gimnasio</li></ul><a className={`button ${plan.featured ? "button-primary" : "button-outline"}`} href={whatsappUrl(`¡Hola, DC Gym! 💪
+Me interesa el plan ${plan.name} (${plan.price} ${plan.period}).
+¿Me pueden dar más detalles? 🏋️✨`)} target="_blank" rel="noreferrer">Consultar este plan <span className="button-icon"><SvgIcon name="arrow-up-right" /></span></a></article>)}</div>
           <p className="editable-note">Consulta disponibilidad directamente con DC Gym.</p>
         </section>
 
@@ -151,12 +169,14 @@ export default function Home() {
 
         <section className="testimonials section-wrap" id="comunidad" data-reveal><p className="eyebrow"><span className="eyebrow-line" /> VOCES DE LA COMUNIDAD</p><h2>Tu historia también<br /><em>empieza aquí.</em></h2><div className="testimonial-marquee" aria-label="Opiniones de la comunidad"><div className="testimonial-track">{[...testimonials, ...testimonials].map((testimonial, index) => <article className="testimonial-card" key={`${testimonial.photo}-${index}`} aria-hidden={index >= testimonials.length}><Image className="testimonial-photo" src={testimonial.photo} width={76} height={76} alt="Foto de una persona de la comunidad" unoptimized /><blockquote>“{testimonial.quote}”</blockquote></article>)}</div></div></section>
 
-        <section className="contact section-wrap" id="contacto" data-reveal><div className="contact-copy"><p className="eyebrow"><span className="eyebrow-line" /> DA EL PRIMER PASO</p><h2>¿Listo para<br /><em>empezar?</em></h2><p>Ven a conocernos o escríbenos para consultar planes y disponibilidad.</p><div className="contact-details"><div><span className="detail-icon"><SvgIcon name="pin" /></span><p><b>Visítanos</b><span>{address}</span></p></div><div><span className="detail-icon"><SvgIcon name="clock" /></span><p><b>Horarios</b><span>Lunes a sábado: 6:00 a. m. a 1:00 p. m. y 3:00 p. m. a 10:00 p. m.</span></p></div><div><span className="detail-icon"><SvgIcon name="phone" /></span><p><b>WhatsApp</b><a href={whatsappUrl("Hola, DC Gym. Quisiera consultar sus planes y horarios.")} target="_blank" rel="noreferrer">983 659 001</a></p></div></div><div className="map-frame"><iframe title="Mapa de DC Gym en Andahuaylas" src={`https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div>
+        <section className="contact section-wrap" id="contacto" data-reveal><div className="contact-copy"><p className="eyebrow"><span className="eyebrow-line" /> DA EL PRIMER PASO</p><h2>¿Listo para<br /><em>empezar?</em></h2><p>Ven a conocernos o escríbenos para consultar planes y disponibilidad.</p><div className="contact-details"><div><span className="detail-icon"><SvgIcon name="pin" /></span><p><b>Visítanos</b><span>{address}</span></p></div><div><span className="detail-icon"><SvgIcon name="clock" /></span><p><b>Horarios</b><span>Lunes a sábado: 6:00 a. m. a 1:00 p. m. y 3:00 p. m. a 10:00 p. m.</span></p></div><div><span className="detail-icon"><SvgIcon name="phone" /></span><p><b>WhatsApp</b><a href={whatsappUrl(`¡Hola, DC Gym! 👋
+Quisiera consultar sus planes y horarios.
+¡Gracias! 📅`)} target="_blank" rel="noreferrer">996 341 479</a></p></div></div><div className="map-frame"><iframe title="Mapa de DC Gym en Andahuaylas" src={`https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div>
           <form className="contact-form" onSubmit={submitContact}><div><span className="form-kicker">HABLEMOS</span><h3>Cuéntanos qué buscas.</h3><p>Completa el formulario para preparar tu consulta.</p></div><label>Tu nombre<input name="name" autoComplete="name" placeholder="Nombre y apellido" required /></label><label>Correo electrónico<input name="email" type="email" autoComplete="email" placeholder="tu@correo.com" required /></label><label>¿En qué podemos ayudarte?<select name="interest" defaultValue=""><option value="" disabled>Selecciona una opción</option><option>Consultar planes</option><option>Conocer el gimnasio</option><option>Otra consulta</option></select></label><label>Mensaje<textarea name="message" rows={3} placeholder="Cuéntanos un poco más (opcional)" /></label><button className="button button-primary" type="submit">Enviar consulta <span className="button-icon"><SvgIcon name="arrow-up-right" /></span></button>{formSent && <p className="form-feedback" role="status">Formulario completado. Para recibir mensajes, configura el destino de envío del gimnasio.</p>}<small>El formulario aún no envía datos. Conecta un correo o servicio de recepción antes de publicarlo.</small></form>
         </section>
       </main>
 
-      <footer className="site-footer"><div className="footer-main"><div className="footer-brand"><Brand /><p>Entrena a tu manera.<br />Crece a tu ritmo.</p></div><div className="footer-links"><b>EXPLORA</b><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#planes">Planes</a></div><div className="footer-links"><b>ENCUÉNTRANOS</b><a href="#contacto">{address}</a><a href={whatsappUrl()} target="_blank" rel="noreferrer">WhatsApp: 983 659 001</a><span>[Correo por confirmar]</span></div><div className="footer-social"><b>SÍGUENOS</b><div><a href="#contacto" aria-label="Instagram, enlace pendiente"><SvgIcon name="instagram" /></a><a href="#contacto" aria-label="Facebook, enlace pendiente"><SvgIcon name="facebook" /></a></div><span>Redes sociales por confirmar</span></div></div><div className="footer-bottom"><span>DC GYM ANDAHUAYLAS</span><span>FUERZA · CONSTANCIA · COMUNIDAD</span><a href="#inicio">VOLVER ARRIBA <SvgIcon name="arrow-up" /></a></div></footer>
+      <footer className="site-footer"><div className="footer-main"><div className="footer-brand"><Brand /><p>Entrena a tu manera.<br />Crece a tu ritmo.</p></div><div className="footer-links"><b>EXPLORA</b><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#planes">Planes</a></div><div className="footer-links"><b>ENCUÉNTRANOS</b><a href="#contacto">{address}</a><a href={whatsappUrl()} target="_blank" rel="noreferrer">WhatsApp: 996 341 479</a><span>[Correo por confirmar]</span></div><div className="footer-social"><b>SÍGUENOS</b><div><a href="#contacto" aria-label="Instagram, enlace pendiente"><SvgIcon name="instagram" /></a><a href="#contacto" aria-label="Facebook, enlace pendiente"><SvgIcon name="facebook" /></a></div><span>Redes sociales por confirmar</span></div></div><div className="footer-bottom"><span>DC GYM ANDAHUAYLAS</span><span>FUERZA · CONSTANCIA · COMUNIDAD</span><a href="#inicio">VOLVER ARRIBA <SvgIcon name="arrow-up" /></a></div></footer>
       <a className="whatsapp-fab" href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="Abrir chat de WhatsApp con DC Gym"><SvgIcon name="phone" /><b>Contactar</b></a>
     </>
   );

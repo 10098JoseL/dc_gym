@@ -18,11 +18,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Project notes
 
-- This repository is the DC Gym Andahuaylas website, written in Spanish with Next.js App Router, React, and TypeScript.
-- The main page and its sections currently live together in `src/app/page.tsx`. The root layout and metadata are in `src/app/layout.tsx`; global styles are in `src/app/globals.css`.
-- Keep the page's gym details, prices, contact number, address, and opening hours consistent wherever they appear. Confirm any factual changes to these business details with the user rather than guessing.
-- The contact form currently only shows a local confirmation message; it does not send or store submissions. Do not imply that it delivers messages unless a real destination is implemented.
-- Static images are under `public/images/`. Use root-relative URLs such as `/images/hero.jpg` when referencing them.
-- Use the `@/*` TypeScript alias for imports from `src/`. Keep TypeScript strict and follow the existing ESLint configuration.
-- Available scripts: `npm run dev`, `npm run build`, `npm run start`, and `npm run lint`.
-- Before changing Next.js APIs or conventions, follow the installed Next.js documentation instructions in the generated block above. The installed version is pinned in `package.json`.
+- This is the DC Gym Andahuaylas site: all user-facing copy is Spanish (`es-PE`), built with Next.js 16.5 App Router, React 19, and strict TypeScript.
+- The only route is `src/app/page.tsx`, a single `"use client"` component containing every section and its data/constants. Metadata and `<html lang="es">` are in `src/app/layout.tsx`; all styling is in `src/app/globals.css` (hand-written classes and CSS variables).
+- `src/components/site/*` and `src/components/store/Tienda.tsx` are unused legacy components: no route imports them and their CSS classes are not in `globals.css`. Edit `page.tsx`/`globals.css` for site changes, not those files. The structure section of `README.md` is stale on this point.
+- Tailwind is installed and imported in `globals.css`, but the UI is styled with custom classes; follow the existing class/variable approach instead of adding utility classes.
+- `src/app/layout.tsx` uses Next's generated `LayoutProps<"/">` type. Keep it rather than replacing it with hand-written layout props.
+- Commands: `npm run dev`, `npm run lint`, `npx tsc --noEmit` (there is no typecheck script), and `npm run build` for a production check. Verify changes with `npm run lint` then `npx tsc --noEmit`; there is no test suite.
+- Keep the gym's address, WhatsApp number, opening hours, and plan prices consistent wherever they appear. Confirm factual changes with the user instead of guessing. Plan prices currently live in the `plans` array in `page.tsx`.
+- The contact form only shows a local confirmation and sends nothing; do not describe it as delivering messages. The legacy `Tienda` checkout is also non-functional unless its `WHATSAPP` constant is set.
+- Reference images with root-relative paths. Backgrounds use `/images/dc-gym-0*.webp` and the logo is `/images/dc-gym-logo.jpg`.
+- `node scripts/generate-gym-vector-art.mjs` regenerates only the five `public/images/dc-gym-0*.svg` illustrations; it does not produce the `.webp` files the site actually references.
+- `next.config.ts` opts into `cacheComponents`, `partialPrefetching`, and a Turbopack CSS loader for `@tailwindcss/turbopack`; preserve these unless the task requires changing them.
