@@ -18,14 +18,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Project notes
 
-- This is the DC Gym Andahuaylas site: all user-facing copy is Spanish (`es-PE`), built with Next.js 16.5 App Router, React 19, and strict TypeScript.
-- The only route is `src/app/page.tsx`, a single `"use client"` component containing every section and its data/constants. Metadata and `<html lang="es">` are in `src/app/layout.tsx`; all styling is in `src/app/globals.css` (hand-written classes and CSS variables).
-- `src/components/site/*` and `src/components/store/Tienda.tsx` are unused legacy components: no route imports them and their CSS classes are not in `globals.css`. Edit `page.tsx`/`globals.css` for site changes, not those files. The structure section of `README.md` is stale on this point.
-- Tailwind is installed and imported in `globals.css`, but the UI is styled with custom classes; follow the existing class/variable approach instead of adding utility classes.
-- `src/app/layout.tsx` uses Next's generated `LayoutProps<"/">` type. Keep it rather than replacing it with hand-written layout props.
-- Commands: `npm run dev`, `npm run lint`, `npx tsc --noEmit` (there is no typecheck script), and `npm run build` for a production check. Verify changes with `npm run lint` then `npx tsc --noEmit`; there is no test suite.
-- Keep the gym's address, WhatsApp number, opening hours, and plan prices consistent wherever they appear. Confirm factual changes with the user instead of guessing. Plan prices currently live in the `plans` array in `page.tsx`.
-- The contact form only shows a local confirmation and sends nothing; do not describe it as delivering messages. The legacy `Tienda` checkout is also non-functional unless its `WHATSAPP` constant is set.
-- Reference images with root-relative paths. Backgrounds use `/images/dc-gym-0*.webp` and the logo is `/images/dc-gym-logo.jpg`.
-- `node scripts/generate-gym-vector-art.mjs` regenerates only the five `public/images/dc-gym-0*.svg` illustrations; it does not produce the `.webp` files the site actually references.
-- `next.config.ts` opts into `cacheComponents`, `partialPrefetching`, and a Turbopack CSS loader for `@tailwindcss/turbopack`; preserve these unless the task requires changing them.
+- DC Gym Andahuaylas marketing site: Spanish (`es-PE`) copy, Next.js 16.5 App Router, React 19, strict TypeScript. No CI workflows and no automated test suite.
+- Single route: `src/app/page.tsx` is a `"use client"` page containing all sections/data/constants. Metadata and `<html lang="es">` live in `src/app/layout.tsx`; styling is hand-written in `src/app/globals.css` (CSS variables/custom classes).
+- `src/components/site/*` and `src/components/store/Tienda.tsx` are unused legacy code (no route imports; their classes are not in `globals.css`). Edit `page.tsx`/`globals.css` for site changes. `README.md` structure section is stale on this point.
+- Tailwind is installed/imported in `globals.css`, but the UI uses custom classes; follow existing class/variable patterns instead of utility classes.
+- Keep `src/app/layout.tsx` using Next's generated `LayoutProps<"/">` type.
+- Commands: `npm run dev`, `npm run lint` (`eslint`), `npx tsc --noEmit` (no `typecheck` script), `npm run build`. Verify changes with `npm run lint` then `npx tsc --noEmit`.
+- Keep gym facts consistent wherever they appear (address, WhatsApp number/link, opening hours, plan names/prices). Confirm factual changes with the user. Plan prices currently live in the `plans` array in `src/app/page.tsx`.
+- Contact form is local-only (`submitContact` prevents default, sets local state, resets form); do not describe it as sending messages. Legacy `Tienda` checkout is also non-functional unless its `WHATSAPP` constant is set.
+- Use root-relative image paths. Site backgrounds reference `/images/dc-gym-0*.webp`; logo is `/images/dc-gym-logo.jpg`.
+- `node scripts/generate-gym-vector-art.mjs` regenerates only `public/images/dc-gym-0*.svg` illustrations; it does not produce the `.webp` files referenced by the site.
+- `next.config.ts` enables `cacheComponents`, `partialPrefetching`, and a Turbopack CSS loader for `@tailwindcss/turbopack`; preserve unless the task requires changing them.
